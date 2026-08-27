@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hong Kong: The Adventure of a Lifetime! 🏮</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Nunito',Arial,sans-serif;background:#FFF6E9;color:#222}
+  .hero{background:linear-gradient(120deg,#FF5D8F,#FF9E42 55%,#FFD93D);border-bottom:6px solid #222;text-align:center;padding:26px 14px 20px}
+  .hero h1{font-family:'Fredoka',sans-serif;font-size:clamp(1.5rem,4.5vw,2.6rem);color:#fff;margin:0;text-shadow:3px 3px 0 rgba(0,0,0,.18)}
+  .hero p{color:#fff;font-weight:800;margin:8px 0 12px}
+  .navbtn{display:inline-block;background:#fff;border:4px solid #222;border-radius:999px;padding:8px 20px;margin:4px 6px;font-weight:800;color:#222;text-decoration:none;font-size:1rem}
+  .navbtn.here{background:#222;color:#FFD93D}
+  .howto{max-width:1150px;margin:16px auto 0;background:#E0F5FF;border:4px dashed #1E9BE9;border-radius:16px;padding:10px 16px;font-weight:800;text-align:center}
+  .layout{display:flex;gap:18px;max-width:1150px;margin:16px auto 50px;padding:0 14px;align-items:flex-start}
+  /* ---------- SIDEBAR ---------- */
+  #panel{flex:0 0 300px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;background:#fff;border:5px solid #222;border-radius:20px;padding:12px}
+  #panel h2{font-family:'Fredoka';margin:4px 4px 8px;font-size:1.15rem}
+  .master{display:flex;gap:8px;margin-bottom:10px}
+  .mbtn{flex:1;border:3px solid #222;border-radius:12px;padding:7px 4px;font-weight:800;font-family:'Nunito';font-size:.85rem;cursor:pointer;background:#FFD93D}
+  .mbtn.clear{background:#eee}
+  details.grp{border:4px solid var(--gc);border-radius:14px;margin:10px 0;overflow:hidden;background:#fff}
+  details.grp summary{list-style:none;cursor:pointer;font-family:'Fredoka';font-size:1rem;padding:9px 12px;background:var(--gt);border-bottom:3px solid var(--gc)}
+  details.grp summary::-webkit-details-marker{display:none}
+  .gbtns{display:flex;gap:6px;padding:8px 10px 0}
+  .gbtn{border:2px solid #222;border-radius:8px;background:#fff;font-weight:800;font-size:.72rem;padding:3px 10px;cursor:pointer}
+  .rows{padding:6px 8px 10px}
+  .rows label{display:flex;align-items:center;gap:8px;padding:6px 6px;border-radius:10px;cursor:pointer;font-weight:700;font-size:.9rem}
+  .rows label:hover{background:#00000009}
+  .rows input{width:20px;height:20px;accent-color:#222;flex:none}
+  .chip{width:18px;height:18px;border-radius:6px;border:2px solid rgba(0,0,0,.25);flex:none}
+  /* ---------- ARTICLE ---------- */
+  main{flex:1;min-width:0}
+  article{background:#fff;border:5px solid #222;border-radius:20px;padding:24px 28px;font-size:1.08rem;line-height:2.1;box-shadow:10px 10px 0 #FFD93D}
+  article h2{font-family:'Fredoka';text-align:center;font-size:clamp(1.3rem,3vw,1.9rem);margin:0 0 14px}
+  .hl{border-radius:6px;padding:1px 3px;transition:background .25s}
+  .hl.on{cursor:pointer}
+  .hl.on:hover{outline:2px solid rgba(0,0,0,.25)}
+  figure.photo{margin:22px auto;text-align:center;max-width:640px}
+  figure.photo img{width:100%;height:auto;display:block;border:5px solid #222;border-radius:16px;box-shadow:8px 8px 0 var(--sh,#8AE1E9)}
+  figure.photo figcaption{font-weight:800;margin-top:8px;font-size:.95rem}
+  .ph{display:none;border:4px dashed #999;border-radius:16px;padding:30px;font-weight:800;background:#f7f7f7;justify-content:center}
+  figure.missing img{display:none} figure.missing .ph{display:flex}
+  /* ---------- POPUP ---------- */
+  #pback{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+  #pback.show{display:flex}
+  #pcard{background:#fff;border:6px solid var(--pc,#222);border-radius:22px;max-width:440px;width:100%;padding:18px 18px 16px;animation:pop .22s ease-out;max-height:85vh;overflow:auto}
+  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  #pcard .snip{background:#F4F4F4;border-radius:12px;padding:8px 12px;font-style:italic;font-size:.92rem;margin-bottom:10px}
+  .fcard{border-radius:14px;padding:10px 12px;margin:8px 0;border:3px solid rgba(0,0,0,.15)}
+  .fcard .fn{font-family:'Fredoka';font-size:1.1rem}
+  .fcard .fd{font-size:.92rem;font-weight:700}
+  .hint{font-size:.85rem;font-weight:800;background:#FFF3C4;border:2px dashed #E0A800;border-radius:10px;padding:6px 10px;margin-top:8px}
+  #pclose{float:right;border:3px solid #222;background:#FFD93D;border-radius:10px;font-weight:900;font-size:1rem;cursor:pointer;padding:2px 12px}
+  /* ---------- GLOSSARY ---------- */
+  .gloss{background:#F3E8FF;border:5px solid #7C3AED;border-radius:20px;margin-top:26px;padding:18px 20px}
+  .gloss h2{font-family:'Fredoka';margin:0 0 4px}
+  .gloss p.tip{margin:0 0 12px;font-weight:800}
+  .gwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .gcard{border:4px solid #222;border-radius:14px;padding:12px 10px;cursor:pointer;font-family:'Nunito';text-align:center;transition:transform .15s}
+  .gcard:hover{transform:scale(1.04)}
+  .gcard:nth-child(6n+1){background:#FFD6E0}.gcard:nth-child(6n+2){background:#C8F7DC}
+  .gcard:nth-child(6n+3){background:#FFF3B0}.gcard:nth-child(6n+4){background:#CDE7FF}
+  .gcard:nth-child(6n+5){background:#FFE0C7}.gcard:nth-child(6n+6){background:#E6D9FF}
+  .gword{font-family:'Fredoka';font-size:1.05rem;display:block}
+  .tap{font-size:.78rem;font-weight:800;opacity:.65}
+  .gm{display:none;text-align:left;font-size:.85rem;font-weight:700;margin-top:6px}
+  .gcard.open .gm{display:block}.gcard.open .tap{display:none}
+  footer{max-width:1150px;margin:0 auto 40px;padding:0 14px;text-align:center;font-weight:700;font-size:.85rem;color:#555}
+  @media (max-width:920px){.layout{flex-direction:column}#panel{position:static;flex:auto;width:100%;max-height:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🏮 Hong Kong: The Adventure of a Lifetime!</h1>
+  <p>A Grade 4 opinion writing exemplar — explore the writer's secret craft moves! 🕵️</p>
+  <a class="navbtn here" href="index.html">📖 Explore the Text</a>
+  <a class="navbtn" href="quiz.html">🎯 Quiz Time!</a>
+</header>
+
+<div class="howto">1️⃣ Tick a box &nbsp;→&nbsp; 2️⃣ watch the text light up &nbsp;→&nbsp; 3️⃣ tap a glowing part to learn its secret!</div>
+
+<div class="layout">
+  <aside id="panel">
+    <h2>🎛️ Highlight Controls</h2>
+    <div class="master">
+      <button class="mbtn" id="allOn">✨ Light up ALL</button>
+      <button class="mbtn clear" id="allOff">🧹 Clear page</button>
+    </div>
+    <div id="groups"></div>
+  </aside>
+
+  <main>
+    <article id="essay">
+      <h2>Hong Kong: The Adventure of a Lifetime!</h2>
+
+      <p><span class="hl" data-f="hook,rhetq">Have you ever dreamed of a city where <span class="hl" data-f="three"><span class="hl" data-f="allit">sizzling street food</span>, thrilling theme parks and breathtaking views</span> are all waiting for you in one place?</span> Welcome to Hong Kong! <span class="hl" data-f="global">From London to New York to Tokyo, travellers everywhere are talking about this amazing city</span>, and <span class="hl" data-f="opinion">I believe every family should visit it at least once</span>. <span class="hl" data-f="simile">Hong Kong may look tiny on a map, but it is like a treasure chest, small on the outside and bursting with gold on the inside.</span> Here are three sparkling reasons why Hong Kong should be your next holiday: <span class="hl" data-f="three">the food, the fun and the fantastic views</span>.</p>
+
+      <p><span class="hl" data-f="topic">One <span class="hl" data-f="emotive">amazing</span> reason to visit Hong Kong is its delicious street food.</span> <span class="hl" data-f="sensory">As you walk down the busy streets of Mong Kok, the <span class="hl" data-f="allit">sweet smell</span> of fresh egg waffles floats through the air, and you can hear sizzling fish <span class="hl" data-f="allit">balls bubbling</span> in <span class="hl" data-f="adj">hot golden oil</span>.</span> <span class="hl" data-f="elab">These tasty snacks only cost a few dollars, so everyone can enjoy them.</span> <span class="hl" data-f="bigname">The world-famous chef, Anthony Bourdain, <span class="hl" data-f="detail">who</span> travelled all over the world tasting food, called Hong Kong <span class="hl" data-f="quote,three">"a great and beautiful and always delicious city"</span> and named it one of his three favourite food cities on Earth.</span> <span class="hl" data-f="elab">If a chef <span class="hl" data-f="detail">who</span> has eaten in almost every country picks Hong Kong as a favourite, you know the food must be special!</span> <span class="hl" data-f="conclude">If you love <span class="hl" data-f="emotive">yummy</span> food and exciting flavours, Hong Kong's street food will make your <span class="hl" data-f="person">taste buds dance with joy</span>.</span></p>
+
+      <figure class="photo" style="--sh:#FF9E42">
+        <img src="dimsum.png" alt="Bamboo baskets full of colourful dim sum" onerror="this.closest('figure').classList.add('missing')">
+        <div class="ph">🥟 Photo goes here — add <b>&nbsp;dimsum.png&nbsp;</b> to your project!</div>
+        <figcaption>🥟 A dim sum feast — steaming baskets of yum!</figcaption>
+      </figure>
+
+      <p><span class="hl" data-f="topic"><span class="hl" data-f="trans">In addition to</span> its delicious food, Hong Kong is packed with <span class="hl" data-f="emotive">thrilling</span> fun for the whole family.</span> <span class="hl" data-f="fact"><span class="hl" data-f="trans">For example</span>, at Ocean Park you can zoom down roller coasters in the morning and then meet <span class="hl" data-f="stat,adj">six gentle giant pandas</span>, including the <span class="hl" data-f="emotive">adorable</span> twins Jia Jia and De De, <span class="hl" data-f="detail">who</span> were born right there in the park.</span> <span class="hl" data-f="elab">That means one ticket gives you a theme park and an animal adventure on the same day, so nobody in your family will ever be bored.</span> <span class="hl" data-f="fact"><span class="hl" data-f="trans">Another example</span> is the famous Peak Tram, <span class="hl" data-f="detail">which</span> has been climbing Victoria Peak since 1888.</span> <span class="hl" data-f="stat">That is more than 135 years of adventures!</span> <span class="hl" data-f="explode"><span class="hl" data-f="short">The bell rings. The <span class="hl" data-f="adj">old red tram</span> tilts back.</span> Outside the window, <span class="hl" data-f="person"><span class="hl" data-f="allit">silver skyscrapers</span> seem to bow politely</span> as you rise higher and higher.</span> <span class="hl" data-f="story"><span class="hl" data-f="trans">One time</span>, my family rode the tram at sunset, and the whole city sparkled below us <span class="hl" data-f="simile">like a chest of diamonds</span>, a sight we still talk about today.</span> <span class="hl" data-f="conclude,rhetq">Who could say no to a city <span class="hl" data-f="detail">where</span> every single day feels <span class="hl" data-f="simile">like a giant playground</span>?</span></p>
+
+      <figure class="photo" style="--sh:#C8F7DC">
+        <img src="pandas.jpg" alt="Twin panda cubs playing on rocks and a log" onerror="this.closest('figure').classList.add('missing')">
+        <div class="ph">🐼 Photo goes here — add <b>&nbsp;pandas.jpg&nbsp;</b> to your project!</div>
+        <figcaption>🐼 Twin cubs Jia Jia and De De at Ocean Park!</figcaption>
+      </figure>
+
+      <p><span class="hl" data-f="topic"><span class="hl" data-f="trans">Also</span>, Hong Kong will surprise you with its beautiful nature and <span class="hl" data-f="emotive">breathtaking</span> views.</span> <span class="hl" data-f="fact">Amazingly, this city has <span class="hl" data-f="compare">more skyscrapers than any other city on Earth, even more than New York</span>, yet <span class="hl" data-f="stat">about 40 per cent</span> of its land is protected green parkland and <span class="hl" data-f="stat">more than 260 islands</span> are sprinkled across the sea <span class="hl" data-f="simile">like stepping stones</span>.</span> <span class="hl" data-f="elab">That means you can swap <span class="hl" data-f="allit">shining city streets</span> for quiet mountain trails or <span class="hl" data-f="adj">soft, sandy beaches</span> in less than an hour.</span> <span class="hl" data-f="fact"><span class="hl" data-f="trans">For instance</span>, on Lantau Island a cable car with a glass floor glides over <span class="hl" data-f="adj">misty green hills</span> to the Big Buddha, a <span class="hl" data-f="adj">giant bronze statue</span> <span class="hl" data-f="detail">that</span> is <span class="hl" data-f="stat">34 metres</span> tall, <span class="hl" data-f="compare">as high as a building with ten floors</span>!</span> <span class="hl" data-f="elab"><span class="hl" data-f="detail">When</span> you stand beneath this gentle giant and breathe the <span class="hl" data-f="adj">fresh, <span class="hl" data-f="allit">salty sea</span> air</span>, <span class="hl" data-f="hyper">you will feel as if you can see forever</span>.</span> <span class="hl" data-f="conclude">In Hong Kong, <span class="hl" data-f="person">the busy city and the <span class="hl" data-f="allit">calm countryside</span> live side by side, ready to share their magic with you</span>.</span></p>
+
+      <figure class="photo" style="--sh:#CDE7FF">
+        <img src="harbour.png" alt="A red-sailed junk boat crossing Victoria Harbour at night" onerror="this.closest('figure').classList.add('missing')">
+        <div class="ph">🌃 Photo goes here — add <b>&nbsp;harbour.png&nbsp;</b> to your project!</div>
+        <figcaption>🌃 A red-sailed junk boat glides across Victoria Harbour.</figcaption>
+      </figure>
+
+      <p><span class="hl" data-f="rhetq">So, should Hong Kong be at the top of your travel list?</span> Absolutely! <span class="hl" data-f="endnew">This <span class="hl" data-f="emotive">magical</span> city serves up <span class="hl" data-f="three"><span class="hl" data-f="emotive">mouthwatering</span> food, thrilling rides and views that will take your breath away</span>, all wrapped up in one <span class="hl" data-f="emotive">unforgettable</span> adventure.</span> <span class="hl" data-f="metaphor">Hong Kong is a giant playground that never closes</span>, and <span class="hl" data-f="person">it is waiting just for you</span>. <span class="hl" data-f="action">So <span class="hl" data-f="three">pack your bags, grab your chopsticks and ask your parents</span> to make Hong Kong your family's next holiday.</span> You will never forget <span class="hl" data-f="three">your first bite, your first ride or your first view</span> from the top. That is a promise!</p>
+    </article>
+
+    <section class="gloss">
+      <h2>📚 Tricky Word Glossary</h2>
+      <p class="tip">Tap a card to reveal the meaning! 👆</p>
+      <div class="gwrap" id="gwrap">
+        <button class="gcard"><span class="gword">breathtaking 😮</span><span class="tap">tap me!</span><span class="gm">So amazing it almost makes you stop breathing for a second.<br><i>“breathtaking views”</i></span></button>
+        <button class="gcard"><span class="gword">adorable 🥰</span><span class="tap">tap me!</span><span class="gm">So cute you want to hug it.<br><i>“the adorable twins Jia Jia and De De”</i></span></button>
+        <button class="gcard"><span class="gword">bronze 🥉</span><span class="tap">tap me!</span><span class="gm">A shiny brownish metal made by mixing copper and tin.<br><i>“a giant bronze statue”</i></span></button>
+        <button class="gcard"><span class="gword">parkland 🌳</span><span class="tap">tap me!</span><span class="gm">Open green land kept safe for nature and for people to enjoy.<br><i>“protected green parkland”</i></span></button>
+        <button class="gcard"><span class="gword">misty 🌫️</span><span class="tap">tap me!</span><span class="gm">Covered in a thin cloud of tiny water drops.<br><i>“misty green hills”</i></span></button>
+        <button class="gcard"><span class="gword">mouthwatering 🤤</span><span class="tap">tap me!</span><span class="gm">Food that looks or smells so tasty your mouth fills with water.<br><i>“mouthwatering food”</i></span></button>
+        <button class="gcard"><span class="gword">unforgettable 🌟</span><span class="tap">tap me!</span><span class="gm">So special you will remember it forever.<br><i>“one unforgettable adventure”</i></span></button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="pback"><div id="pcard"></div></div>
+
+<footer>Made with ❤️ for Grade 4 opinion writers · Photos: dim sum, Ocean Park pandas &amp; Victoria Harbour</footer>
+
+<script>
+/* ============ FEATURES — change any colour or wording here ============ */
+const F = {
+ hook:   {n:"🎣 Hook (question)", c:"#AEE3FF", d:"Grabs the reader's attention right at the start — here, with a question."},
+ opinion:{n:"💬 My opinion (claim)", c:"#6BE3B0", d:"Tells the reader exactly what the writer thinks."},
+ topic:  {n:"🚪 Topic sentence", c:"#C9F178", d:"The first sentence of a paragraph. It tells the main idea."},
+ trans:  {n:"🔗 Transition words", c:"#63E6D2", d:"Glue words that join ideas: for example, another example, one time, for instance, in addition to, also."},
+ elab:   {n:"💡 Elaboration", c:"#FFE45E", d:"Explains the evidence — it tells the reader why it matters."},
+ conclude:{n:"🎀 Concluding sentence", c:"#B3BDFF", d:"Wraps up the paragraph and finishes the idea with a bang."},
+ endnew: {n:"🔁 Opinion in a new way", c:"#7FD1FF", d:"The ending says the opinion again — in fresh new words."},
+ action: {n:"📣 Call to action", c:"#3EDD9E", d:"Asks the reader to DO something!"},
+ fact:   {n:"✅ Fact", c:"#FFD79B", d:"A true piece of information that can be checked."},
+ stat:   {n:"🔢 Statistic", c:"#FF9FB6", d:"A fact with a number in it. Numbers feel solid and true!"},
+ quote:  {n:"🗣️ Quote", c:"#E2BBF2", d:"Someone's exact words inside speech marks."},
+ bigname:{n:"⭐ Big Name", c:"#C4A6FA", d:"An expert or famous person who backs you up."},
+ story:  {n:"📖 Story (anecdote)", c:"#FFB489", d:"A short true-life tale that makes your point come alive."},
+ sensory:{n:"👃 Sensory details", c:"#92EBC6", d:"What you can see, hear, smell, taste and touch."},
+ three:  {n:"3️⃣ Power of Three", c:"#F9A8F0", d:"Ideas in a list of three — three sounds strong and satisfying."},
+ global: {n:"🌍 Global Reach", c:"#9CC5FF", d:"Sweeps across the globe to show the whole world agrees."},
+ explode:{n:"🎬 Explode the Moment", c:"#FFA94D", d:"Zooms in on one tiny moment and stretches it out, detail by detail."},
+ compare:{n:"⚖️ Comparison", c:"#8BE3E9", d:"Sets your topic beside something the reader already knows."},
+ rhetq:  {n:"❓ Rhetorical Question", c:"#EDF67D", d:"A question that needs no answer — it gets readers nodding."},
+ emotive:{n:"❤️ Emotive Words", c:"#FF9770", d:"Words picked to make the reader feel excited, hungry or amazed."},
+ simile: {n:"🌞 Simile", c:"#FFF599", d:"Compares two things using like or as."},
+ metaphor:{n:"🎭 Metaphor", c:"#FFB3C6", d:"Says one thing IS another thing (no like or as)."},
+ person: {n:"🤸 Personification", c:"#A9F0A1", d:"Gives a thing human actions or feelings."},
+ allit:  {n:"🔤 Alliteration", c:"#6FB8FF", d:"The same starting sound repeated in words close together."},
+ hyper:  {n:"🚀 Hyperbole", c:"#D67BF0", d:"An over-the-top exaggeration, on purpose!"},
+ detail: {n:"🧩 Detail words", c:"#E6EDC8", d:"Words like who, which, that, where and when add extra detail to a sentence."},
+ adj:    {n:"🎒 Adjective order", c:"#EFCFE3", d:"Adjectives in the right order: a small, red bag — not a red, small bag."},
+ short:  {n:"⛔ Super short sentences", c:"#9FA9EA", d:"Tiny sentences with full stops. No run-ons — and lots of drama!"}
+};
+const GROUPS = [
+ {t:"📘 Structure", gc:"#2E9E5B", gt:"#E4F8EA", ids:["hook","opinion","topic","trans","elab","conclude","endnew","action"]},
+ {t:"🥟 Prove It! — evidence", gc:"#1E88E5", gt:"#E1F0FF", ids:["fact","stat","quote","bigname","story","sensory"]},
+ {t:"⚡ Power It Up!", gc:"#7B2FBE", gt:"#F1E4FF", ids:["three","global","explode","compare","rhetq","emotive"]},
+ {t:"🎨 Paint It! — figurative", gc:"#D9640D", gt:"#FFE8D2", ids:["simile","metaphor","person","allit","hyper"]},
+ {t:"✏️ Language tricks", gc:"#C98A00", gt:"#FFF3D1", ids:["detail","adj","short"]}
+];
+/* ============ BUILD SIDEBAR ============ */
+const gwrapEl = document.getElementById("groups");
+GROUPS.forEach(g=>{
+  const d=document.createElement("details");
+  d.className="grp"; d.style.setProperty("--gc",g.gc); d.style.setProperty("--gt",g.gt);
+  if(window.innerWidth>920) d.open=true;
+  d.innerHTML = `<summary>${g.t}</summary>
+    <div class="gbtns"><button class="gbtn" data-all="1">All ✔</button><button class="gbtn" data-all="0">None ✖</button></div>
+    <div class="rows">${g.ids.map(id=>`
+      <label><input type="checkbox" data-id="${id}"><span class="chip" style="background:${F[id].c}"></span><span>${F[id].n}</span></label>`).join("")}
+    </div>`;
+  d.querySelectorAll(".gbtn").forEach(b=>b.addEventListener("click",e=>{
+    d.querySelectorAll("input").forEach(i=>i.checked = b.dataset.all==="1"); apply();
+  }));
+  gwrapEl.appendChild(d);
+});
+document.getElementById("allOn").onclick = ()=>{document.querySelectorAll("#panel input").forEach(i=>i.checked=true);apply();};
+document.getElementById("allOff").onclick= ()=>{document.querySelectorAll("#panel input").forEach(i=>i.checked=false);apply();};
+gwrapEl.addEventListener("change",apply);
+/* ============ HIGHLIGHTING ============ */
+function checkedSet(){ const s=new Set(); document.querySelectorAll("#panel input:checked").forEach(i=>s.add(i.dataset.id)); return s; }
+function apply(){
+  const s=checkedSet();
+  document.querySelectorAll("#essay .hl").forEach(sp=>{
+    const act = sp.dataset.f.split(",").filter(f=>s.has(f));
+    if(act.length){ sp.classList.add("on"); sp.style.background=F[act[0]].c;
+      sp.style.borderBottom = act[1] ? "5px solid "+F[act[1]].c : "";
+    } else { sp.classList.remove("on"); sp.style.background=""; sp.style.borderBottom=""; }
+  });
+}
+/* ============ POPUP ============ */
+const pback=document.getElementById("pback"), pcard=document.getElementById("pcard");
+document.getElementById("essay").addEventListener("click",e=>{
+  const sp=e.target.closest(".hl.on"); if(!sp) return;
+  const s=checkedSet(), all=sp.dataset.f.split(",");
+  const act=all.filter(f=>s.has(f)), off=all.filter(f=>!s.has(f));
+  let txt=sp.textContent.trim(); if(txt.length>110) txt=txt.slice(0,110)+"…";
+  pcard.style.setProperty("--pc",F[act[0]].c);
+  pcard.innerHTML = `<button id="pclose">✖</button>
+    <div class="snip">“${txt}”</div>
+    ${act.map(f=>`<div class="fcard" style="background:${F[f].c}55;border-color:${F[f].c}">
+       <div class="fn">${F[f].n}</div><div class="fd">${F[f].d}</div></div>`).join("")}
+    ${off.length?`<div class="hint">🔍 Also hiding here: ${off.map(f=>F[f].n).join(" · ")} — tick the box to see it!</div>`:""}`;
+  pback.classList.add("show");
+  document.getElementById("pclose").onclick=close;
+});
+function close(){pback.classList.remove("show");}
+pback.addEventListener("click",e=>{if(e.target===pback)close();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+/* ============ GLOSSARY ============ */
+document.getElementById("gwrap").addEventListener("click",e=>{
+  const c=e.target.closest(".gcard"); if(c) c.classList.toggle("open");
+});
+</script>
+</body>
+</html>
